@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toca da Coruja — owlden.org</title>
+  <link rel="stylesheet" href="assets/themes.css?v=2" />
+  <link rel="stylesheet" href="assets/topnav.css?v=2" />
+  <link rel="stylesheet" href="assets/style.css?v=2" />
+</head>
+<body id="home">
+  <nav class="topnav">
+    <a href="index.html" class="active">Meteorologia</a>
+    <a href="saude.html">Observatório da Saúde</a>
+    <a href="websdr.html">WebSDR</a>
+    <a href="adsb.html">Receptor ADS-B</a>
+  </nav>
+  <header class="hero">
+    <span class="hero-badge">Rio Claro · SP · owlden.org</span>
+    <h1>Toca da Coruja</h1>
+    <p>Estação de monitoramento ambiental, epidemiológico, rádio e aviação.</p>
+  </header>
+  <main>
+    <div class="section-header">
+      <h2>Estação Meteorológica — Rio Claro</h2>
+      <a class="btn-link" href="https://radarmeteorologico.com.br/" target="_blank" rel="noopener">Radar de Chuva ao Vivo ↗</a>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="card-label">Temperatura</div><div class="card-value" id="temp">-- °C</div><div class="card-sub">Sensação térmica: <span id="sensacao">-- °C</span></div></div>
+      <div class="card"><div class="card-label">Umidade Relativa</div><div class="card-value" id="umid">-- %</div><div class="card-sub">Ar ambiente</div></div>
+      <div class="card"><div class="card-label">Precipitação</div><div class="card-value" id="chuva">-- mm</div><div class="card-sub">Chuva atual</div></div>
+      <div class="card"><div class="card-label">Vento / Rajadas</div><div class="card-value" id="rajada">-- KM/H</div><div class="card-sub">Vento médio: <span id="vento">-- KM/H</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>Alertas Vigentes — Defesa Civil de SP</h3>
+      <div id="alertas-lista" class="status-ok">Verificando alertas para Rio Claro...</div>
+    </div>
+    <div class="panel">
+      <h3>Telemetria Local (Hardware Futuro)</h3>
+      <p style="margin:0; font-size:14px; color:var(--text-muted);">Integração reservada para a estação física baseada em <strong>ESP32-S3</strong> com sensores locais conectada via <strong>Tailscale</strong> ao HomeLab.</p>
+    </div>
+  </main>
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Dados: Open-Meteo &amp; Defesa Civil SP</footer>
+  <script>
+    const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,wind_gusts_10m&timezone=America%2FSao_Paulo";
+    async function carregarClima() {
+      try {
+        const res = await fetch(URL_METEO);
+        const data = await res.json();
+        const c = data.current || {};
+        document.getElementById("temp").textContent = c.temperature_2m != null ? `${Number(c.temperature_2m).toFixed(1)} °C` : "-- °C";
+        document.getElementById("sensacao").textContent = c.apparent_temperature != null ? `${Number(c.apparent_temperature).toFixed(1)} °C` : "-- °C";
+        document.getElementById("umid").textContent = c.relative_humidity_2m != null ? `${Math.round(c.relative_humidity_2m)} %` : "-- %";
+        document.getElementById("chuva").textContent = c.precipitation != null ? `${Number(c.precipitation).toFixed(1)} mm` : "-- mm";
+        document.getElementById("rajada").textContent = c.wind_gusts_10m != null ? `${Math.round(c.wind_gusts_10m)} KM/H` : "-- KM/H";
+        document.getElementById("vento").textContent = c.wind_speed_10m != null ? `${Math.round(c.wind_speed_10m)} KM/H` : "-- KM/H";
+      } catch (e) { console.error(e); }
+    }
+    async function carregarAlertas() {
+      const box = document.getElementById("alertas-lista");
+      try {
+        const res = await fetch(`dados/alertas_dc.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Sem JSON");
+        const dados = await res.json();
+        const lista = dados.alertas || [];
+        if (lista.length === 0) {
+          box.className = "status-ok";
+          box.textContent = `Nenhum alerta ativo da Defesa Civil para Rio Claro. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
+        } else {
+          box.className = "";
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
+        }
+      } catch (e) {
+        box.className = "";
+        box.style.color = "var(--text-muted)";
+        box.style.fontSize = "14px";
+        box.textContent = "Aguardando primeira sincronização do arquivo dados/alertas_dc.json pelo HomeLab.";
+      }
+    }
+    carregarClima();
+    carregarAlertas();
+    setInterval(carregarClima, 300000);
+    setInterval(carregarAlertas, 300000);
+  </script>
+</body>
+</html>

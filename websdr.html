@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSDR — Toca da Coruja</title>
+  <link rel="stylesheet" href="assets/themes.css?v=2" />
+  <link rel="stylesheet" href="assets/topnav.css?v=2" />
+  <link rel="stylesheet" href="assets/style.css?v=2" />
+</head>
+<body id="websdr">
+  <nav class="topnav">
+    <a href="index.html">Meteorologia</a>
+    <a href="saude.html">Observatório da Saúde</a>
+    <a href="websdr.html" class="active">WebSDR</a>
+    <a href="adsb.html">Receptor ADS-B</a>
+  </nav>
+  <header class="hero">
+    <span class="hero-badge">PU2YQU · Monitoramento de Espectro RF</span>
+    <h1>WebSDR</h1>
+    <p>Escuta remota de radiofrequência e infraestrutura local em Rio Claro/SP.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Receptor SDR</div>
+        <div class="card-value" style="font-size:20px;">OpenWebRX+</div>
+        <div class="card-sub">RTL-SDR V4 · Antena Externa Discone</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cobertura</div>
+        <div class="card-value" style="font-size:20px;">VHF / UHF</div>
+        <div class="card-sub">Banda aérea, radioamadorismo e serviços</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rede Mesh LoRa</div>
+        <div class="card-value" style="font-size:20px;">MeshCore</div>
+        <div class="card-sub">Nós locais Rio Claro / Corredor SP-330</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Acesso ao WebSDR</h3>
+      <p style="margin:0; font-size:14px; color:var(--text-muted);">
+        Estação remota em implantação (Orange Pi + RTL-SDR V4) interligada via <strong>Tailscale</strong> ao HomeLab.
+      </p>
+    </div>
+  </main>
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU</footer>
+</body>
+</html>

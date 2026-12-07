@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receptor ADS-B — Toca da Coruja</title>
+  <link rel="stylesheet" href="assets/themes.css?v=2" />
+  <link rel="stylesheet" href="assets/topnav.css?v=2" />
+  <link rel="stylesheet" href="assets/style.css?v=2" />
+</head>
+<body id="adsb">
+  <nav class="topnav">
+    <a href="index.html">Meteorologia</a>
+    <a href="saude.html">Observatório da Saúde</a>
+    <a href="websdr.html">WebSDR</a>
+    <a href="adsb.html" class="active">Receptor ADS-B</a>
+  </nav>
+  <header class="hero">
+    <span class="hero-badge">1090 MHz · Rastreamento Aeronáutico</span>
+    <h1>Receptor ADS-B</h1>
+    <p>Monitoramento de tráfego aéreo sobre a região de Rio Claro/SP.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Frequência</div>
+        <div class="card-value" style="font-size:20px;">1090 MHz</div>
+        <div class="card-sub">Antena dedicada 1090 MHz + RTL-SDR V4</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rede Colaborativa</div>
+        <div class="card-value" style="font-size:20px;">OpenSky</div>
+        <div class="card-sub">Alimentador ativo da OpenSky Network</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Integração Local</div>
+        <div class="card-value" style="font-size:20px;">adsb.lol</div>
+        <div class="card-sub">Alertas de baixa altitude no HomeLab</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Status do Alimentador ADS-B</h3>
+      <p style="margin:0; font-size:14px; color:var(--text-muted);">
+        Recepção contínua de transponders Mode-S / ADS-B na estação remota de Rio Claro, enviando telemetria para a OpenSky Network.
+      </p>
+    </div>
+  </main>
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU</footer>
+</body>
+</html>

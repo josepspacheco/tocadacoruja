@@ -12,7 +12,7 @@
 <body id="home">
   <nav class="topnav">
     <a class="nav-brand" href="index.html">
-      <img src="assets/coruja.jpg" alt="Toca da Coruja" />
+      <img src="assets/coruja.png?v=2" alt="Toca da Coruja" />
       <span>Toca da Coruja</span>
     </a>
     <div class="nav-links">
@@ -97,7 +97,7 @@
           box.textContent = `Nenhum alerta ativo da Defesa Civil para Rio Claro. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
         } else {
           box.className = "";
-          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: \${a.validade}</div>` : ""}</div>`).join("");
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
         }
       } catch (e) {
         box.className = "";

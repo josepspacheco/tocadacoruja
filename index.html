@@ -14,6 +14,7 @@
     <a href="saude.html">Observatório da Saúde</a>
     <a href="websdr.html">WebSDR</a>
     <a href="adsb.html">Receptor ADS-B</a>
+    <a href="sobre.html">Sobre</a>
   </nav>
   <header class="hero">
     <span class="hero-badge">owlden.org</span>
@@ -89,7 +90,7 @@
           box.textContent = `Nenhum alerta ativo da Defesa Civil para Rio Claro. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
         } else {
           box.className = "";
-          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: \${a.validade}</div>` : ""}</div>`).join("");
         }
       } catch (e) {
         box.className = "";

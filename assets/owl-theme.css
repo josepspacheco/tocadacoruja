@@ -1,22 +1,24 @@
 .topnav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.2px;
-  flex-shrink: 0;
-  margin-right: 8px;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.2px !important;
+  flex-shrink: 0 !important;
 }
 
 .topnav .nav-brand img,
@@ -25,16 +27,5 @@
   height: 28px !important;
   min-width: 28px !important;
   max-width: 28px !important;
-  min-height: 28px !important;
-  max-height: 28px !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+  min
+  

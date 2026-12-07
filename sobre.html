@@ -7,23 +7,50 @@
   <link rel="stylesheet" href="assets/themes.css?v=2" />
   <link rel="stylesheet" href="assets/topnav.css?v=2" />
   <link rel="stylesheet" href="assets/style.css?v=2" />
+  <link rel="stylesheet" href="assets/owl-theme.css?v=1" />
+  <script src="assets/theme-toggle.js?v=1"></script>
 </head>
 <body id="sobre">
   <nav class="topnav">
-    <a href="index.html">Meteorologia</a>
-    <a href="saude.html">Observatório da Saúde</a>
-    <a href="websdr.html">WebSDR</a>
-    <a href="adsb.html">Receptor ADS-B</a>
-    <a href="sobre.html" class="active">Sobre</a>
+    <a class="nav-brand" href="index.html">
+      <img src="assets/coruja.jpg.png" alt="Toca da Coruja" />
+      <span>Toca da Coruja</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Meteorologia</a>
+      <a href="saude.html">Observatório da Saúde</a>
+      <a href="websdr.html">WebSDR</a>
+      <a href="adsb.html">Receptor ADS-B</a>
+      <a href="sobre.html" class="active">Sobre</a>
+    </div>
+    <div class="theme-switch" aria-label="Seletor de modo diurno ou noturno">
+      <span class="theme-icon icon-moon" title="Modo Noturno" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </span>
+      <button id="theme-switch-btn" class="switch-btn" type="button" aria-label="Alternar modo diurno e noturno" aria-pressed="false"></button>
+      <span class="theme-icon icon-sun" title="Modo Diurno" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+        </svg>
+      </span>
+    </div>
   </nav>
   <main style="margin-top: 28px;">
     <div class="panel" style="padding: 32px 28px;">
-      <h2 style="font-size: 26px; margin: 0 0 16px;">BEM-VINDO À TOCA DA CORUJA</h2>
-      <p style="font-size: 15px; line-height: 1.7; color: var(--text-muted); margin: 0 0 28px;">
-        A Toca da Coruja (<strong>owlden.org</strong>) é uma Estação Independente de Monitoramento Integrado, onde são centralizados dados locais e experimentações de Telemetria Ambiental, Vigilância Epidemiológica, Radiofrequência e Rastreamento Aéreo — guiada pelo espírito da ciência aberta e pelo compromisso de remover barreiras comerciais no caminho do conhecimento;
-      </p>
+      <div class="sobre-topo">
+        <div class="sobre-topo-texto">
+          <h2 style="font-size: 32px; margin: 0 0 10px;">BEM-VINDO À TOCA DA CORUJA</h2>
+          <p style="font-size: 15px; line-height: 1.6; color: var(--text-muted); margin: 0;">
+            A Toca da Coruja (<strong>owlden.org</strong>) é uma Estação Independente de Monitoramento Integrado, onde são centralizados dados locais e experimentações de Telemetria Ambiental, Vigilância Epidemiológica, Radiofrequência e Rastreamento Aéreo — guiada pelo espírito da ciência aberta e pelo compromisso de remover barreiras comerciais no caminho do conhecimento;
+          </p>
+        </div>
+        <img class="sobre-avatar" src="assets/coruja.jpg.png" alt="Emblema da Toca da Coruja" />
+      </div>
 
-      <h2 style="font-size: 24px; margin: 0 0 16px;">Por que a Toca da Coruja existe?</h2>
+      <h2 style="font-size: 24px; margin: 0 0 16px;">POR QUE A TOCA DA CORUJA EXISTE?</h2>
       <p style="font-size: 15px; line-height: 1.7; color: var(--text-muted); margin: 0 0 16px;">
         A iniciativa parte da busca por entender como os sistemas operam na prática — abrangendo desde Sensores Meteorológicos e análise de dados públicos de saúde até a escuta do espectro de Rádio e Sinais ADS-B;
       </p>

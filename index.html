@@ -7,18 +7,43 @@
   <link rel="stylesheet" href="assets/themes.css?v=2" />
   <link rel="stylesheet" href="assets/topnav.css?v=2" />
   <link rel="stylesheet" href="assets/style.css?v=2" />
+  <link rel="stylesheet" href="assets/owl-theme.css?v=1" />
+  <script src="assets/theme-toggle.js?v=1"></script>
 </head>
 <body id="home">
   <nav class="topnav">
-    <a href="index.html" class="active">Meteorologia</a>
-    <a href="saude.html">Observatório da Saúde</a>
-    <a href="websdr.html">WebSDR</a>
-    <a href="adsb.html">Receptor ADS-B</a>
-    <a href="sobre.html">Sobre</a>
+    <a class="nav-brand" href="index.html">
+      <img src="assets/coruja.jpg" alt="Toca da Coruja" />
+      <span>Toca da Coruja</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Meteorologia</a>
+      <a href="saude.html">Observatório da Saúde</a>
+      <a href="websdr.html">WebSDR</a>
+      <a href="adsb.html">Receptor ADS-B</a>
+      <a href="sobre.html">Sobre</a>
+    </div>
+    <div class="theme-switch" aria-label="Seletor de modo diurno ou noturno">
+      <span class="theme-icon icon-moon" title="Modo Noturno" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </span>
+      <button id="theme-switch-btn" class="switch-btn" type="button" aria-label="Alternar modo diurno e noturno" aria-pressed="false"></button>
+      <span class="theme-icon icon-sun" title="Modo Diurno" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+        </svg>
+      </span>
+    </div>
   </nav>
   <header class="hero">
     <span class="hero-badge">owlden.org</span>
-    <h1>Toca da Coruja</h1>
+    <div class="hero-brand-row">
+      <img class="hero-owl-avatar" src="assets/coruja.jpg" alt="Emblema da Toca da Coruja" />
+      <h1 style="margin:0;">Toca da Coruja</h1>
+    </div>
     <p>
       Estação de Monitoramento Integrada<br />
       Ambiental &bull; Epidemiológico &bull; Radiofrequência &bull; Aviação
@@ -90,7 +115,7 @@
           box.textContent = `Nenhum alerta ativo da Defesa Civil para Rio Claro. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
         } else {
           box.className = "";
-          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: \${a.validade}</div>` : ""}</div>`).join("");
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
         }
       } catch (e) {
         box.className = "";

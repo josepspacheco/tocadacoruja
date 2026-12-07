@@ -1,0 +1,13 @@
+﻿:root {
+  --bg-page: #0a111f;
+  --bg-surface: #111b2e;
+  --bg-surface-hover: #17243d;
+  --border-subtle: #223252;
+  --theme-primary: #38bdf8;
+  --theme-accent: #7dd3fc;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --status-ok: #4ade80;
+  --status-warn: #fbbf24;
+  --status-danger: #f87171;
+}

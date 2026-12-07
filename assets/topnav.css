@@ -1,0 +1,32 @@
+﻿.topnav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(10, 17, 31, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+.topnav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+.topnav a:hover {
+  color: var(--text-main);
+  background: var(--bg-surface);
+}
+.topnav a.active {
+  color: var(--theme-primary);
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}

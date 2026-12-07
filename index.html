@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -18,26 +18,47 @@
   <header class="hero">
     <span class="hero-badge">Rio Claro · SP · owlden.org</span>
     <h1>Toca da Coruja</h1>
-    <p>Estação de monitoramento ambiental, epidemiológico, rádio e aviação.</p>
+    <p>
+      Estação de Monitoramento Integrada<br />
+      Ambiental &bull; Epidemiológico &bull; Radiofrequência &bull; Aviação
+    </p>
   </header>
   <main>
     <div class="section-header">
-      <h2>Estação Meteorológica — Rio Claro</h2>
+      <h2>Monitoramento Meteorológico — Rio Claro</h2>
       <a class="btn-link" href="https://radarmeteorologico.com.br/" target="_blank" rel="noopener">Radar de Chuva ao Vivo ↗</a>
     </div>
     <div class="grid">
-      <div class="card"><div class="card-label">Temperatura</div><div class="card-value" id="temp">-- °C</div><div class="card-sub">Sensação térmica: <span id="sensacao">-- °C</span></div></div>
-      <div class="card"><div class="card-label">Umidade Relativa</div><div class="card-value" id="umid">-- %</div><div class="card-sub">Ar ambiente</div></div>
-      <div class="card"><div class="card-label">Precipitação</div><div class="card-value" id="chuva">-- mm</div><div class="card-sub">Chuva atual</div></div>
-      <div class="card"><div class="card-label">Vento / Rajadas</div><div class="card-value" id="rajada">-- KM/H</div><div class="card-sub">Vento médio: <span id="vento">-- KM/H</span></div></div>
+      <div class="card">
+        <div class="card-label">Temperatura</div>
+        <div class="card-value" id="temp">-- °C</div>
+        <div class="card-sub">Sensação Térmica: <span id="sensacao">-- °C</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Umidade Relativa</div>
+        <div class="card-value" id="umid">-- %</div>
+        <div class="card-sub">Ar Ambiente</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Precipitação</div>
+        <div class="card-value" id="chuva">-- mm</div>
+        <div class="card-sub">Chuva Atual</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Vento / Rajadas</div>
+        <div class="card-value" id="rajada">-- KM/H</div>
+        <div class="card-sub">Vento Médio: <span id="vento">-- KM/H</span></div>
+      </div>
     </div>
     <div class="panel">
-      <h3>Alertas Vigentes — Defesa Civil de SP</h3>
+      <h3>Alertas Vigentes — Defesa Civil do Estado de São Paulo</h3>
       <div id="alertas-lista" class="status-ok">Verificando alertas para Rio Claro...</div>
     </div>
     <div class="panel">
       <h3>Telemetria Local (Hardware Futuro)</h3>
-      <p style="margin:0; font-size:14px; color:var(--text-muted);">Integração reservada para a estação física baseada em <strong>ESP32-S3</strong> com sensores locais conectada via <strong>Tailscale</strong> ao HomeLab.</p>
+      <p style="margin:0; font-size:14px; color:var(--text-muted);">
+        RESERVADA PARA A ESTAÇÃO FÍSICA BASEADA EM <strong>ESP32-S3</strong> COM SENSORES LOCAIS
+      </p>
     </div>
   </main>
   <footer>© MMXXVI Toca da Coruja · owlden.org · Dados: Open-Meteo &amp; Defesa Civil SP</footer>

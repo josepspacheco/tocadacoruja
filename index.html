@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toca da Coruja — owlden.org</title>
+  <title>Toca da Coruja — Meteorologia</title>
   <link rel="stylesheet" href="assets/themes.css?v=2" />
   <link rel="stylesheet" href="assets/topnav.css?v=2" />
   <link rel="stylesheet" href="assets/style.css?v=2" />
@@ -12,30 +12,35 @@
 <body id="home">
   <nav class="topnav">
     <a class="nav-brand" href="index.html">
-      <img src="assets/coruja.png?v=2" alt="Toca da Coruja" />
+      <img src="assets/coruja.png" alt="Toca da Coruja" />
       <span>Toca da Coruja</span>
     </a>
     <div class="nav-links">
       <a href="index.html" class="active">Meteorologia</a>
-      <a href="saude.html">Observatório da Saúde</a>
-      <a href="websdr.html">WebSDR</a>
-      <a href="adsb.html">Receptor ADS-B</a>
       <a href="sobre.html">Sobre</a>
     </div>
   </nav>
+
   <header class="hero">
     <span class="hero-badge">owlden.org</span>
     <h1>Toca da Coruja</h1>
     <p>
-      Estação de Monitoramento Integrada<br />
-      Ambiental &bull; Epidemiológico &bull; Radiofrequência &bull; Aviação
+      Estação Meteorológica e Monitoramento Ambiental<br />
+      Rio Claro / SP &bull; Estação PU2YQU
     </p>
   </header>
+
   <main>
     <div class="section-header">
-      <h2>Monitoramento Meteorológico — Rio Claro</h2>
+      <div>
+        <h2>Monitoramento Meteorológico — Rio Claro</h2>
+        <div id="ultima-atualizacao" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+          Atualizando dados...
+        </div>
+      </div>
       <a class="btn-link" href="https://radarmeteorologico.com.br/" target="_blank" rel="noopener">Radar de Chuva ao Vivo ↗</a>
     </div>
+
     <div class="grid">
       <div class="card">
         <div class="card-label">Temperatura</div>
@@ -45,33 +50,105 @@
       <div class="card">
         <div class="card-label">Umidade Relativa</div>
         <div class="card-value" id="umid">-- %</div>
-        <div class="card-sub">Ar Ambiente</div>
+        <div class="card-sub">Ponto de Orvalho: <span id="orvalho">-- °C</span></div>
       </div>
       <div class="card">
         <div class="card-label">Precipitação</div>
         <div class="card-value" id="chuva">-- mm</div>
-        <div class="card-sub">Chuva Atual</div>
+        <div class="card-sub">Condição: <span id="condicao">--</span></div>
       </div>
       <div class="card">
         <div class="card-label">Vento / Rajadas</div>
         <div class="card-value" id="rajada">-- KM/H</div>
-        <div class="card-sub">Vento Médio: <span id="vento">-- KM/H</span></div>
+        <div class="card-sub">Médio: <span id="vento">-- KM/H</span> &bull; <span id="vento-dir">--</span></div>
       </div>
     </div>
-    <div class="panel">
+
+    <div class="grid" style="margin-top: 16px;">
+      <div class="card">
+        <div class="card-label">Pressão Atmosférica</div>
+        <div class="card-value" id="pressao" style="font-size:24px;">-- hPa</div>
+        <div class="card-sub">Nível da superfície</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cobertura de Nuvens</div>
+        <div class="card-value" id="nuvens" style="font-size:24px;">-- %</div>
+        <div class="card-sub">Nebulosidade estimada</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Qualidade do Ar (AQI)</div>
+        <div class="card-value" id="aqi" style="font-size:24px;">--</div>
+        <div class="card-sub" id="aqi-status">Índice Europeu</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Material Particulado</div>
+        <div class="card-value" id="pm25" style="font-size:24px;">-- µg/m³</div>
+        <div class="card-sub">PM2.5 &bull; PM10: <span id="pm10">-- µg/m³</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px;">
       <h3>Alertas Vigentes — Defesa Civil do Estado de São Paulo</h3>
       <div id="alertas-lista" class="status-ok">Verificando alertas para Rio Claro...</div>
     </div>
-    <div class="panel">
+
+    <div class="panel" style="margin-top: 20px;">
+      <h3>Previsão para os Próximos 5 Dias</h3>
+      <div id="previsao-grid" class="grid" style="margin-top: 12px;">
+        <div style="font-size:14px; color:var(--text-muted);">Carregando previsão...</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px;">
       <h3>Telemetria Local (Hardware Futuro)</h3>
       <p style="margin:0; font-size:14px; color:var(--text-muted);">
-        RESERVADA PARA A ESTAÇÃO FÍSICA BASEADA EM <strong>ESP32-S3</strong> COM SENSORES LOCAIS
+        RESERVADA PARA A ESTAÇÃO FÍSICA BASEADA EM <strong>ESP32-S3</strong> + <strong>BME280</strong> (TEMP. / UMIDADE / PRESSÃO)
       </p>
     </div>
   </main>
-  <footer>© MMXXVI Toca da Coruja · owlden.org · Dados: Open-Meteo &amp; Defesa Civil SP</footer>
+
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU · Dados: Open-Meteo &amp; Defesa Civil SP</footer>
+
   <script>
-    const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,wind_gusts_10m&timezone=America%2FSao_Paulo";
+    const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=America%2FSao_Paulo";
+    const URL_AQI = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-22.4114&longitude=-47.5614&current=european_aqi,pm10,pm2_5&timezone=America%2FSao_Paulo";
+
+    function traduzirClima(code) {
+      if (code === 0) return "Céu limpo";
+      if (code === 1) return "Predomínio de sol";
+      if (code === 2) return "Parcialmente nublado";
+      if (code === 3) return "Nublado";
+      if (code === 45 || code === 48) return "Neblina";
+      if (code >= 51 && code <= 57) return "Garoa";
+      if (code >= 61 && code <= 65) return "Chuva";
+      if (code >= 80 && code <= 82) return "Pancadas de chuva";
+      if (code >= 95 && code <= 99) return "Trovoada";
+      return "Variável";
+    }
+
+    function direcaoVento(graus) {
+      if (graus == null) return "--";
+      const dirs = ["N", "NE", "L", "SE", "S", "SO", "O", "NO"];
+      return dirs[Math.round(graus / 45) % 8];
+    }
+
+    function classificarAQI(aqi) {
+      if (aqi == null) return "Sem leitura";
+      if (aqi <= 20) return "Boa";
+      if (aqi <= 40) return "Razoável";
+      if (aqi <= 60) return "Moderada";
+      if (aqi <= 80) return "Ruim";
+      if (aqi <= 100) return "Muito Ruim";
+      return "Extremamente Ruim";
+    }
+
+    function formatarDia(iso) {
+      const [ano, mes, dia] = iso.split("-");
+      const data = new Date(ano, mes - 1, dia);
+      const dias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+      return `${dias[data.getDay()]} · ${dia}/${mes}`;
+    }
+
     async function carregarClima() {
       try {
         const res = await fetch(URL_METEO);
@@ -80,11 +157,49 @@
         document.getElementById("temp").textContent = c.temperature_2m != null ? `${Number(c.temperature_2m).toFixed(1)} °C` : "-- °C";
         document.getElementById("sensacao").textContent = c.apparent_temperature != null ? `${Number(c.apparent_temperature).toFixed(1)} °C` : "-- °C";
         document.getElementById("umid").textContent = c.relative_humidity_2m != null ? `${Math.round(c.relative_humidity_2m)} %` : "-- %";
+        document.getElementById("orvalho").textContent = c.dew_point_2m != null ? `${Number(c.dew_point_2m).toFixed(1)} °C` : "-- °C";
         document.getElementById("chuva").textContent = c.precipitation != null ? `${Number(c.precipitation).toFixed(1)} mm` : "-- mm";
+        document.getElementById("condicao").textContent = traduzirClima(c.weather_code);
         document.getElementById("rajada").textContent = c.wind_gusts_10m != null ? `${Math.round(c.wind_gusts_10m)} KM/H` : "-- KM/H";
         document.getElementById("vento").textContent = c.wind_speed_10m != null ? `${Math.round(c.wind_speed_10m)} KM/H` : "-- KM/H";
+        document.getElementById("vento-dir").textContent = direcaoVento(c.wind_direction_10m);
+        document.getElementById("pressao").textContent = c.surface_pressure != null ? `${Math.round(c.surface_pressure)} hPa` : "-- hPa";
+        document.getElementById("nuvens").textContent = c.cloud_cover != null ? `${Math.round(c.cloud_cover)} %` : "-- %";
+
+        if (c.time) {
+          const hora = c.time.split("T")[1] || c.time;
+          document.getElementById("ultima-atualizacao").textContent = `Última leitura: ${hora} (Open-Meteo)`;
+        }
+
+        const d = data.daily || {};
+        const prevGrid = document.getElementById("previsao-grid");
+        if (d.time && d.time.length > 0) {
+          prevGrid.innerHTML = d.time.map((dia, i) => `
+            <div class="card" style="padding: 14px;">
+              <div class="card-label">${formatarDia(dia)}</div>
+              <div class="card-value" style="font-size:18px; margin: 6px 0;">
+                ${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°
+              </div>
+              <div class="card-sub">${traduzirClima(d.weather_code[i])}</div>
+              <div class="card-sub" style="margin-top:4px;">Chuva: ${d.precipitation_probability_max[i] ?? 0}%</div>
+            </div>
+          `).join("");
+        }
       } catch (e) { console.error(e); }
     }
+
+    async function carregarAQI() {
+      try {
+        const res = await fetch(URL_AQI);
+        const data = await res.json();
+        const c = data.current || {};
+        document.getElementById("aqi").textContent = c.european_aqi != null ? Math.round(c.european_aqi) : "--";
+        document.getElementById("aqi-status").textContent = classificarAQI(c.european_aqi);
+        document.getElementById("pm25").textContent = c.pm2_5 != null ? `${Number(c.pm2_5).toFixed(1)} µg/m³` : "-- µg/m³";
+        document.getElementById("pm10").textContent = c.pm10 != null ? `${Number(c.pm10).toFixed(1)} µg/m³` : "-- µg/m³";
+      } catch (e) { console.error(e); }
+    }
+
     async function carregarAlertas() {
       const box = document.getElementById("alertas-lista");
       try {
@@ -106,9 +221,12 @@
         box.textContent = "Aguardando primeira sincronização do arquivo dados/alertas_dc.json pelo HomeLab.";
       }
     }
+
     carregarClima();
+    carregarAQI();
     carregarAlertas();
     setInterval(carregarClima, 300000);
+    setInterval(carregarAQI, 600000);
     setInterval(carregarAlertas, 300000);
   </script>
 </body>

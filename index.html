@@ -21,19 +21,10 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <span class="hero-badge">owlden.org</span>
-    <h1>Toca da Coruja</h1>
-    <p>
-      Estação Meteorológica e Monitoramento Ambiental<br />
-      Rio Claro / SP &bull; Estação PU2YQU
-    </p>
-  </header>
-
   <main>
     <div class="section-header">
       <div>
-        <h2>Monitoramento Meteorológico — Rio Claro</h2>
+        <h2>Estação Meteorológica Toca da Coruja • PU2YQU</h2>
         <div id="ultima-atualizacao" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
           Atualizando dados...
         </div>
@@ -107,8 +98,8 @@
     </div>
 
     <div class="panel" style="margin-top: 20px;">
-      <h3>Alertas Vigentes — Defesa Civil do Estado de São Paulo</h3>
-      <div id="alertas-lista" class="status-ok">Verificando alertas para Rio Claro...</div>
+      <h3>Alertas Vigentes — HomeLab</h3>
+      <div id="alertas-lista" class="status-ok">Verificando alertas do HomeLab...</div>
     </div>
 
     <div class="panel" style="margin-top: 20px;">
@@ -119,14 +110,14 @@
     </div>
 
     <div class="panel" style="margin-top: 20px;">
-      <h3>Telemetria Local (Hardware Futuro)</h3>
+      <h3>Estação Meteorológica Toca da Coruja em Construção (ESP32-S3 + BME280)</h3>
       <p style="margin:0; font-size:14px; color:var(--text-muted);">
-        RESERVADA PARA A ESTAÇÃO FÍSICA BASEADA EM <strong>ESP32-S3</strong> + <strong>BME280</strong> (TEMP. / UMIDADE / PRESSÃO)
+        Telemetria local em implantação para temperatura, umidade e pressão atmosférica.
       </p>
     </div>
   </main>
 
-  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU · Dados: Open-Meteo, Epikinesis &amp; Defesa Civil SP</footer>
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU · Dados: Open-Meteo, Epikinesis &amp; HomeLab</footer>
 
   <script>
     const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=America%2FSao_Paulo";
@@ -244,7 +235,7 @@
           elAnt.textContent = `De ${ant.data || "anterior"} (${Number(ant.vazao).toFixed(1).replace(".", ",")} m³/s)`;
         } else {
           elVar.textContent = "Estável";
-          elAnt.textContent = "Aguardando leitura anterior";
+          elAnt.textContent = "Aguardando Leitura";
         }
       } catch (e) {
         elData.textContent = "Aguardando dados/rio_corumbatai.json";
@@ -254,22 +245,22 @@
     async function carregarAlertas() {
       const box = document.getElementById("alertas-lista");
       try {
-        const res = await fetch(`dados/alertas_dc.json?t=${Date.now()}`);
+        const res = await fetch(`dados/alertas_homelab.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("Sem JSON");
         const dados = await res.json();
         const lista = dados.alertas || [];
         if (lista.length === 0) {
           box.className = "status-ok";
-          box.textContent = `Nenhum alerta ativo da Defesa Civil para Rio Claro. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
+          box.textContent = `Nenhum alerta ativo no HomeLab. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
         } else {
           box.className = "";
-          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta Defesa Civil"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta HomeLab"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
         }
       } catch (e) {
         box.className = "";
         box.style.color = "var(--text-muted)";
         box.style.fontSize = "14px";
-        box.textContent = "Aguardando primeira sincronização do arquivo dados/alertas_dc.json pelo HomeLab.";
+        box.textContent = "Aguardando primeira sincronização do arquivo dados/alertas_homelab.json pelo HomeLab.";
       }
     }
 

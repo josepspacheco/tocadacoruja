@@ -98,7 +98,7 @@
     </div>
 
     <div class="panel" style="margin-top: 20px;">
-      <h3>Alertas Vigentes — HomeLab</h3>
+      <h3>Alertas Vigentes</h3>
       <div id="alertas-lista" class="status-ok">Verificando alertas do HomeLab...</div>
     </div>
 
@@ -254,7 +254,7 @@
           box.textContent = `Nenhum alerta ativo no HomeLab. (Atualizado: ${dados.atualizado_em || "recentemente"})`;
         } else {
           box.className = "";
-          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta HomeLab"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
+          box.innerHTML = lista.map(a => `<div class="alert-item"><strong>${a.titulo || "Alerta"}</strong><div>${a.descricao || ""}</div>${a.validade ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">Validade: ${a.validade}</div>` : ""}</div>`).join("");
         }
       } catch (e) {
         box.className = "";

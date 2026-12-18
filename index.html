@@ -88,6 +88,25 @@
     </div>
 
     <div class="panel" style="margin-top: 20px;">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <h3 style="margin: 0;">Hidrologia — Rio Corumbataí</h3>
+        <a class="btn-link" href="https://epikinesis.com.br/el-nino/rio-claro/" target="_blank" rel="noopener">Fonte: Epikinesis ↗</a>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Vazão Atual</div>
+          <div class="card-value" id="rio-vazao" style="font-size:24px;">-- m³/s</div>
+          <div class="card-sub" id="rio-data">Leitura: --</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Variação</div>
+          <div class="card-value" id="rio-var" style="font-size:24px;">--</div>
+          <div class="card-sub" id="rio-ant">Referência anterior: --</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px;">
       <h3>Alertas Vigentes — Defesa Civil do Estado de São Paulo</h3>
       <div id="alertas-lista" class="status-ok">Verificando alertas para Rio Claro...</div>
     </div>
@@ -107,7 +126,7 @@
     </div>
   </main>
 
-  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU · Dados: Open-Meteo &amp; Defesa Civil SP</footer>
+  <footer>© MMXXVI Toca da Coruja · owlden.org · Estação PU2YQU · Dados: Open-Meteo, Epikinesis &amp; Defesa Civil SP</footer>
 
   <script>
     const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=America%2FSao_Paulo";
@@ -200,6 +219,38 @@
       } catch (e) { console.error(e); }
     }
 
+    async function carregarRio() {
+      const elVazao = document.getElementById("rio-vazao");
+      const elData = document.getElementById("rio-data");
+      const elVar = document.getElementById("rio-var");
+      const elAnt = document.getElementById("rio-ant");
+
+      try {
+        const res = await fetch(`dados/rio_corumbatai.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Sem JSON");
+        const d = await res.json();
+        const atual = d.atual || {};
+        const ant = d.anterior || null;
+
+        if (atual.vazao != null) {
+          elVazao.textContent = `${Number(atual.vazao).toFixed(1).replace(".", ",")} m³/s`;
+        }
+        elData.textContent = atual.data ? `Leitura: ${atual.data}` : "Leitura: --";
+
+        if (ant && ant.vazao != null && atual.vazao != null) {
+          const diff = Number(atual.vazao) - Number(ant.vazao);
+          const sinal = diff >= 0 ? "+" : "";
+          elVar.textContent = `${sinal}${diff.toFixed(1).replace(".", ",")} m³/s`;
+          elAnt.textContent = `De ${ant.data || "anterior"} (${Number(ant.vazao).toFixed(1).replace(".", ",")} m³/s)`;
+        } else {
+          elVar.textContent = "Estável";
+          elAnt.textContent = "Aguardando leitura anterior";
+        }
+      } catch (e) {
+        elData.textContent = "Aguardando dados/rio_corumbatai.json";
+      }
+    }
+
     async function carregarAlertas() {
       const box = document.getElementById("alertas-lista");
       try {
@@ -224,9 +275,11 @@
 
     carregarClima();
     carregarAQI();
+    carregarRio();
     carregarAlertas();
     setInterval(carregarClima, 300000);
     setInterval(carregarAQI, 600000);
+    setInterval(carregarRio, 300000);
     setInterval(carregarAlertas, 300000);
   </script>
 </body>

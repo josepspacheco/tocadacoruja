@@ -1,6 +1,10 @@
 {
-  "atual": {
+  "anterior": {
     "data": "18/12",
     "vazao": 12.7
+  },
+  "atual": {
+    "data": "19/12",
+    "vazao": 12.4
   }
 }

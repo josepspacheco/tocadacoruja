@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "20/12/2026 07:30",
+  "atualizado_em": "20/12/2026 07:45",
   "alertas": [
     {
       "titulo": "TEMPESTADE — Severidade MÉDIA",
@@ -7,8 +7,8 @@
       "validade": "Próximas 6h"
     },
     {
-      "titulo": "Qualidade do Ar — MODERADA",
-      "descricao": "ÍNDICE ATUAL: 83",
+      "titulo": "Qualidade do Ar — RUIM",
+      "descricao": "ÍNDICE ATUAL: 107",
       "validade": ""
     }
   ]

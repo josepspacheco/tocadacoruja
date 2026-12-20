@@ -1,14 +1,9 @@
 {
-  "atualizado_em": "20/12/2026 11:00",
+  "atualizado_em": "20/12/2026 11:15",
   "alertas": [
     {
-      "titulo": "TEMPESTADE — Severidade MÉDIA",
-      "descricao": "TEMPESTADE EM RIO CLARO (~16:00) (CHUVA MAX 2.6 MM/H, RAJADAS 43 KM/H)",
-      "validade": "Próximas 6h"
-    },
-    {
       "titulo": "Qualidade do Ar — MODERADA",
-      "descricao": "ÍNDICE ATUAL: 122",
+      "descricao": "ÍNDICE ATUAL: 126",
       "validade": ""
     }
   ]

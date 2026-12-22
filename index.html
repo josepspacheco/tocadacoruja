@@ -139,8 +139,9 @@
           <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
         </div>
       </div>
-      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
-        ΔP 1h: <strong id="local-dp1">--</strong> hPa &bull; ΔP 3h: <strong id="local-dp3">--</strong> hPa &bull; Fonte: <code>dados/estacao.json</code> (ESP32 DevKit + BME280 + DS3231)
+      <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted);">
+        <span>Tendência barométrica — 1h: <strong id="local-dp1">--</strong> hPa &bull; 3h: <strong id="local-dp3">--</strong> hPa</span>
+        <span>Fonte: Estação Meteorológica Toca da Coruja</span>
       </div>
     </div>
   </main>
@@ -343,7 +344,7 @@
     carregarAQI();
     carregarRio();
     carregarAlertas();
-    carregarEstacaoLocal(); // Leitura única no carregamento / F5
+    carregarEstacaoLocal();
     setInterval(carregarClima, 300000);
     setInterval(carregarAQI, 600000);
     setInterval(carregarRio, 300000);

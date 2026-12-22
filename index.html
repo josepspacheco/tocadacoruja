@@ -108,10 +108,40 @@
     </div>
 
     <div class="panel" style="margin-top: 20px;">
-      <h3>TELEMETRIA LOCAL</h3>
-      <p style="margin:0; font-size:14px; color:var(--text-muted);">
-        ESTAÇÃO METEOROLÓGICA TOCA DA CORUJA EM CONSTRUÇÃO (ESP32-S3 + BME280)
-      </p>
+      <div class="section-header" style="margin-bottom: 12px;">
+        <h3 style="margin: 0;">TELEMETRIA LOCAL — ESTAÇÃO TOCA DA CORUJA</h3>
+        <div id="estacao-status" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+          Carregando snapshot estático (atualiza no F5)...
+        </div>
+      </div>
+      <div id="estacao-alerta" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+        Status: --
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Temperatura Local</div>
+          <div class="card-value" id="local-temp" style="font-size:24px;">-- °C</div>
+          <div class="card-sub">Sensação: <span id="local-sens">-- °C</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Umidade Local</div>
+          <div class="card-value" id="local-umid" style="font-size:24px;">-- %</div>
+          <div class="card-sub">Orvalho: <span id="local-orvalho">-- °C</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Pressão Local</div>
+          <div class="card-value" id="local-press" style="font-size:24px;">-- hPa</div>
+          <div class="card-sub">QNH: <span id="local-qnh">-- hPa</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Vento Local</div>
+          <div class="card-value" id="local-vento" style="font-size:24px;">-- km/h</div>
+          <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+        ΔP 1h: <strong id="local-dp1">--</strong> hPa &bull; ΔP 3h: <strong id="local-dp3">--</strong> hPa &bull; Fonte: <code>dados/estacao.json</code> (ESP32 DevKit + BME280 + DS3231)
+      </div>
     </div>
   </main>
 
@@ -120,6 +150,11 @@
   <script>
     const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=America%2FSao_Paulo";
     const URL_AQI = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-22.4114&longitude=-47.5614&current=european_aqi,pm10,pm2_5&timezone=America%2FSao_Paulo";
+
+    function fmtNum(val, dec = 1) {
+      if (val == null || Number.isNaN(Number(val))) return "--";
+      return Number(val).toFixed(dec).replace(".", ",");
+    }
 
     function traduzirClima(code) {
       if (code === 0) return "Céu limpo";
@@ -262,10 +297,53 @@
       }
     }
 
+    async function carregarEstacaoLocal() {
+      const statusEl = document.getElementById("estacao-status");
+      const alertaEl = document.getElementById("estacao-alerta");
+      try {
+        const res = await fetch(`dados/estacao.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Sem JSON");
+        const d = await res.json();
+
+        const rtcTxt = d.rtc_ok ? "DS3231 OK" : "Sem RTC";
+        statusEl.textContent = `Atualizado em: ${d.timestamp || "--"} (${rtcTxt}) • Atualiza ao recarregar (F5)`;
+        alertaEl.textContent = `Status: ${d.alerta_nivel || "NORMAL"}${d.alerta_descricao ? " — " + d.alerta_descricao : ""}`;
+
+        document.getElementById("local-dp1").textContent = fmtNum(d.tendencia_1h_hpa, 2);
+        document.getElementById("local-dp3").textContent = fmtNum(d.tendencia_3h_hpa, 2);
+
+        if (d.anemometro_ok) {
+          document.getElementById("local-vento").textContent = `${fmtNum(d.vento_velocidade_kmh, 1)} km/h`;
+          document.getElementById("local-rajada").textContent = `${fmtNum(d.vento_rajada_kmh, 1)} km/h`;
+          document.getElementById("local-vento-status").textContent = d.vento_freq_hz != null ? `${fmtNum(d.vento_freq_hz, 2)} Hz` : "Ativo";
+        } else {
+          document.getElementById("local-vento").textContent = "-- km/h";
+          document.getElementById("local-rajada").textContent = "-- km/h";
+          document.getElementById("local-vento-status").textContent = "Standby";
+        }
+
+        if (!d.ok) {
+          statusEl.textContent = "Falha na leitura do BME280 • " + statusEl.textContent;
+          return;
+        }
+
+        document.getElementById("local-temp").textContent = `${fmtNum(d.temperatura_c, 1)} °C`;
+        document.getElementById("local-sens").textContent = `${fmtNum(d.sensacao_termica_c, 1)} °C`;
+        document.getElementById("local-umid").textContent = `${fmtNum(d.umidade_pct, 1)} %`;
+        document.getElementById("local-orvalho").textContent = `${fmtNum(d.ponto_orvalho_c, 1)} °C`;
+        document.getElementById("local-press").textContent = `${fmtNum(d.pressao_local_hpa, 1)} hPa`;
+        document.getElementById("local-qnh").textContent = `${fmtNum(d.pressao_nivel_mar_hpa, 1)} hPa`;
+      } catch (e) {
+        statusEl.textContent = "Aguardando primeira sincronização de dados/estacao.json.";
+        alertaEl.textContent = "Status: indisponível";
+      }
+    }
+
     carregarClima();
     carregarAQI();
     carregarRio();
     carregarAlertas();
+    carregarEstacaoLocal(); // Leitura única no carregamento / F5
     setInterval(carregarClima, 300000);
     setInterval(carregarAQI, 600000);
     setInterval(carregarRio, 300000);

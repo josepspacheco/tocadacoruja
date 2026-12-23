@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "22/12/2026 23:00",
+  "atualizado_em": "22/12/2026 23:15",
   "alertas": [
     {
-      "titulo": "Qualidade do Ar — MODERADA",
-      "descricao": "ÍNDICE ATUAL: 97",
+      "titulo": "Qualidade do Ar — RUIM",
+      "descricao": "ÍNDICE ATUAL: 94",
       "validade": ""
     }
   ]

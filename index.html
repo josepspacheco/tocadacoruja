@@ -108,9 +108,9 @@
 
     <div class="panel" style="margin-top: 20px;">
       <div class="section-header" style="margin-bottom: 12px;">
-        <h3 style="margin: 0;">TELEMETRIA LOCAL — ESTAÇÃO TOCA DA CORUJA</h3>
+        <h3 style="margin: 0;">TELEMETRIA LOCAL</h3>
         <div id="estacao-status" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-          Carregando snapshot estático (atualiza no F5)...
+          Atualizado em: --
         </div>
       </div>
       <div id="estacao-alerta" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
@@ -132,7 +132,7 @@
           <div class="card-value" id="local-press" style="font-size:24px;">-- hPa</div>
           <div class="card-sub">QNH: <span id="local-qnh">-- hPa</span></div>
         </div>
-        <div class="card">
+        <div class="card" id="card-vento-local" style="display:none;">
           <div class="card-label">Vento Local</div>
           <div class="card-value" id="local-vento" style="font-size:24px;">-- km/h</div>
           <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
@@ -300,23 +300,26 @@
     async function carregarEstacaoLocal() {
       const statusEl = document.getElementById("estacao-status");
       const alertaEl = document.getElementById("estacao-alerta");
+      const cardVento = document.getElementById("card-vento-local");
+
       try {
         const res = await fetch(`dados/estacao.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Sem JSON");
         const d = await res.json();
 
-        const rtcTxt = d.rtc_ok ? "DS3231 OK" : "Sem RTC";
-        statusEl.textContent = `Atualizado em: ${d.timestamp || "--"} (${rtcTxt}) • Atualiza ao recarregar (F5)`;
+        statusEl.textContent = `Atualizado em: ${d.timestamp || "--"}`;
         alertaEl.textContent = `Status: ${d.alerta_nivel || "NORMAL"}${d.alerta_descricao ? " — " + d.alerta_descricao : ""}`;
 
         document.getElementById("local-dp1").textContent = fmtNum(d.tendencia_1h_hpa, 2);
         document.getElementById("local-dp3").textContent = fmtNum(d.tendencia_3h_hpa, 2);
 
         if (d.anemometro_ok) {
+          if (cardVento) cardVento.style.display = "";
           document.getElementById("local-vento").textContent = `${fmtNum(d.vento_velocidade_kmh, 1)} km/h`;
           document.getElementById("local-rajada").textContent = `${fmtNum(d.vento_rajada_kmh, 1)} km/h`;
           document.getElementById("local-vento-status").textContent = d.vento_freq_hz != null ? `${fmtNum(d.vento_freq_hz, 2)} Hz` : "Ativo";
         } else {
+          if (cardVento) cardVento.style.display = "none";
           document.getElementById("local-vento").textContent = "-- km/h";
           document.getElementById("local-rajada").textContent = "-- km/h";
           document.getElementById("local-vento-status").textContent = "Standby";
@@ -334,7 +337,8 @@
         document.getElementById("local-press").textContent = `${fmtNum(d.pressao_local_hpa, 1)} hPa`;
         document.getElementById("local-qnh").textContent = `${fmtNum(d.pressao_nivel_mar_hpa, 1)} hPa`;
       } catch (e) {
-        statusEl.textContent = "Aguardando primeira sincronização de dados/estacao.json.";
+        if (cardVento) cardVento.style.display = "none";
+        statusEl.textContent = "Atualizado em: --";
         alertaEl.textContent = "Status: indisponível";
       }
     }

@@ -78,6 +78,44 @@
 
     <div class="panel" style="margin-top: 20px;">
       <div class="section-header" style="margin-bottom: 12px;">
+        <h3 style="margin: 0;">TELEMETRIA LOCAL</h3>
+        <div id="estacao-status" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+          Atualizado em: --
+        </div>
+      </div>
+      <div id="estacao-alerta" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+        Status: --
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Temperatura Local</div>
+          <div class="card-value" id="local-temp" style="font-size:24px;">-- °C</div>
+          <div class="card-sub">Sensação: <span id="local-sens">-- °C</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Umidade Local</div>
+          <div class="card-value" id="local-umid" style="font-size:24px;">-- %</div>
+          <div class="card-sub">Orvalho: <span id="local-orvalho">-- °C</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Pressão Local</div>
+          <div class="card-value" id="local-press" style="font-size:24px;">-- hPa</div>
+          <div class="card-sub">QNH: <span id="local-qnh">-- hPa</span></div>
+        </div>
+        <div class="card" id="card-vento-local" style="display:none;">
+          <div class="card-label">Vento Local</div>
+          <div class="card-value" id="local-vento" style="font-size:24px;">-- km/h</div>
+          <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted);">
+        <span>Tendência barométrica — 1h: <strong id="local-dp1">--</strong> hPa &bull; 3h: <strong id="local-dp3">--</strong> hPa</span>
+        <span>Fonte: Estação Meteorológica Toca da Coruja</span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px;">
+      <div class="section-header" style="margin-bottom: 12px;">
         <h3 style="margin: 0;">Hidrologia — Rio Corumbataí</h3>
       </div>
       <div class="grid">
@@ -118,44 +156,6 @@
       <h3>Previsão para os Próximos 5 Dias</h3>
       <div id="previsao-grid" class="grid" style="margin-top: 12px;">
         <div style="font-size:14px; color:var(--text-muted);">Carregando previsão...</div>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top: 20px;">
-      <div class="section-header" style="margin-bottom: 12px;">
-        <h3 style="margin: 0;">TELEMETRIA LOCAL</h3>
-        <div id="estacao-status" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-          Atualizado em: --
-        </div>
-      </div>
-      <div id="estacao-alerta" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-        Status: --
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-label">Temperatura Local</div>
-          <div class="card-value" id="local-temp" style="font-size:24px;">-- °C</div>
-          <div class="card-sub">Sensação: <span id="local-sens">-- °C</span></div>
-        </div>
-        <div class="card">
-          <div class="card-label">Umidade Local</div>
-          <div class="card-value" id="local-umid" style="font-size:24px;">-- %</div>
-          <div class="card-sub">Orvalho: <span id="local-orvalho">-- °C</span></div>
-        </div>
-        <div class="card">
-          <div class="card-label">Pressão Local</div>
-          <div class="card-value" id="local-press" style="font-size:24px;">-- hPa</div>
-          <div class="card-sub">QNH: <span id="local-qnh">-- hPa</span></div>
-        </div>
-        <div class="card" id="card-vento-local" style="display:none;">
-          <div class="card-label">Vento Local</div>
-          <div class="card-value" id="local-vento" style="font-size:24px;">-- km/h</div>
-          <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
-        </div>
-      </div>
-      <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted);">
-        <span>Tendência barométrica — 1h: <strong id="local-dp1">--</strong> hPa &bull; 3h: <strong id="local-dp3">--</strong> hPa</span>
-        <span>Fonte: Estação Meteorológica Toca da Coruja</span>
       </div>
     </div>
   </main>

@@ -1,0 +1,55 @@
+{
+  "itens": [
+    {
+      "doenca": "Dengue",
+      "niveis": {
+        "11": "ALTO",
+        "12": "ALTO",
+        "1": "CRÍTICO",
+        "2": "CRÍTICO",
+        "3": "CRÍTICO",
+        "4": "ALTO"
+      }
+    },
+    {
+      "doenca": "Escorpionismo",
+      "niveis": {
+        "9": "MUITO ALTO",
+        "10": "MUITO ALTO",
+        "11": "MUITO ALTO",
+        "12": "ALTO",
+        "1": "ALTO",
+        "2": "ALTO",
+        "3": "ALTO"
+      }
+    },
+    {
+      "doenca": "Gastroenterites",
+      "niveis": {
+        "12": "ALTO",
+        "1": "MUITO ALTO",
+        "2": "MUITO ALTO",
+        "3": "ALTO"
+      }
+    },
+    {
+      "doenca": "Leptospirose",
+      "niveis": {
+        "11": "ALTO",
+        "12": "ALTO",
+        "1": "ALTO",
+        "2": "MUITO ALTO",
+        "3": "ALTO"
+      }
+    },
+    {
+      "doenca": "Conjuntivite Viral",
+      "niveis": {
+        "11": "ALTO",
+        "12": "ALTO",
+        "1": "MUITO ALTO",
+        "2": "ALTO"
+      }
+    }
+  ]
+}

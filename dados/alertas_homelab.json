@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "25/12/2026 20:00",
+  "atualizado_em": "25/12/2026 20:15",
   "alertas": [
     {
       "titulo": "VENTO FORTE — Severidade BAIXA",
@@ -7,8 +7,8 @@
       "validade": "Próximas 6h"
     },
     {
-      "titulo": "Qualidade do Ar — RUIM",
-      "descricao": "ÍNDICE ATUAL: 153",
+      "titulo": "Qualidade do Ar — MODERADA",
+      "descricao": "ÍNDICE ATUAL: 143",
       "validade": ""
     }
   ]

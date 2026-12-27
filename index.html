@@ -147,6 +147,21 @@
           <div class="card-sub" id="rio-ant">Referência anterior: --</div>
         </div>
       </div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(148,163,184,0.16);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted);">
+            Vazão Diária — Média (m³/s)
+          </div>
+          <div id="grafico-rio-resumo" style="font-size:12px; color:var(--text-muted);">
+            Aguardando série...
+          </div>
+        </div>
+        <div style="position:relative; height:180px; width:100%;">
+          <canvas id="grafico-rio-vazao"></canvas>
+        </div>
+        <div id="grafico-rio-msg" style="display:none; font-size:12px; color:var(--text-muted); margin-top:8px;"></div>
+      </div>
     </div>
 
     <div class="panel" style="margin-top: 20px;">
@@ -184,6 +199,7 @@
     const URL_AQI = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-22.4114&longitude=-47.5614&current=european_aqi,pm10,pm2_5&timezone=America%2FSao_Paulo";
 
     let chartTempDiaria = null;
+    let chartRioVazao = null;
 
     const MESES_PT = {
       1: "Jan", 2: "Fev", 3: "Mar", 4: "Abr", 5: "Mai", 6: "Jun",
@@ -293,16 +309,100 @@
       } catch (e) { console.error(e); }
     }
 
+    function renderGraficoRio(pontos, origemCSV) {
+      const canvas = document.getElementById("grafico-rio-vazao");
+      const resumo = document.getElementById("grafico-rio-resumo");
+      const msg = document.getElementById("grafico-rio-msg");
+
+      if (!pontos || pontos.length === 0) {
+        if (chartRioVazao) {
+          chartRioVazao.destroy();
+          chartRioVazao = null;
+        }
+        if (resumo) resumo.textContent = "Sem série diária";
+        if (msg) {
+          msg.style.display = "block";
+          msg.textContent = "Aguardando dados/rio_corumbatai_diario.csv";
+        }
+        return;
+      }
+
+      const labels = pontos.map(p => p.label);
+      const vals = pontos.map(p => p.vazao);
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const ult = vals[vals.length - 1];
+
+      if (resumo) {
+        resumo.textContent = `Atual: ${fmtNum(ult, 1)} m³/s • Mín: ${fmtNum(min, 1)} • Máx: ${fmtNum(max, 1)}`;
+      }
+      if (msg) {
+        if (!origemCSV) {
+          msg.style.display = "block";
+          msg.textContent = "Exibindo referência anterior/atual do JSON (crie dados/rio_corumbatai_diario.csv para série diária).";
+        } else {
+          msg.style.display = "none";
+        }
+      }
+
+      if (chartRioVazao) chartRioVazao.destroy();
+      chartRioVazao = new Chart(canvas, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: "Vazão média diária (m³/s)",
+            data: vals,
+            borderColor: "#2dd4bf",
+            backgroundColor: "rgba(45, 212, 191, 0.14)",
+            borderWidth: 2,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${fmtNum(ctx.parsed.y, 1)} m³/s`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: "rgba(148, 163, 184, 0.08)" },
+              ticks: { color: "#94a3b8", font: { size: 11 } }
+            },
+            y: {
+              grid: { color: "rgba(148, 163, 184, 0.08)" },
+              ticks: {
+                color: "#94a3b8",
+                font: { size: 11 },
+                callback: v => `${fmtNum(v, 1)}`
+              }
+            }
+          }
+        }
+      });
+    }
+
     async function carregarRio() {
       const elVazao = document.getElementById("rio-vazao");
       const elData = document.getElementById("rio-data");
       const elVar = document.getElementById("rio-var");
       const elAnt = document.getElementById("rio-ant");
 
+      let d = null;
       try {
-        const res = await fetch(`dados/rio_corumbatai.json?t=${Date.now()}`);
+        const res = await fetch(`dados/rio_corumbatai.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Sem JSON");
-        const d = await res.json();
+        d = await res.json();
         const atual = d.atual || {};
         const ant = d.anterior || null;
 
@@ -322,6 +422,27 @@
         }
       } catch (e) {
         elData.textContent = "Aguardando dados/rio_corumbatai.json";
+      }
+
+      try {
+        const resHist = await fetch(`dados/rio_corumbatai_diario.csv?t=${Date.now()}`, { cache: "no-store" });
+        if (!resHist.ok) throw new Error("Sem CSV");
+        const txt = await resHist.text();
+        const linhas = txt.trim().split(/\r?\n/).slice(1);
+        const pontos = linhas
+          .map(l => l.split(","))
+          .filter(c => c.length >= 3 && !Number.isNaN(Number(c[2])))
+          .map(c => ({ label: `${c[0].slice(8, 10)}/${c[0].slice(5, 7)}`, vazao: Number(c[2]) }));
+        renderGraficoRio(pontos, true);
+      } catch (e) {
+        const fallback = [];
+        if (d && d.anterior && d.anterior.vazao != null) {
+          fallback.push({ label: String(d.anterior.data || "Anterior"), vazao: Number(d.anterior.vazao) });
+        }
+        if (d && d.atual && d.atual.vazao != null) {
+          fallback.push({ label: String(d.atual.data || "Atual"), vazao: Number(d.atual.vazao) });
+        }
+        renderGraficoRio(fallback, false);
       }
     }
 

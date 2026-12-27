@@ -309,10 +309,15 @@
       } catch (e) { console.error(e); }
     }
 
-    function renderGraficoRio(pontos, origemCSV) {
+    function renderGraficoRio(pontos) {
       const canvas = document.getElementById("grafico-rio-vazao");
       const resumo = document.getElementById("grafico-rio-resumo");
       const msg = document.getElementById("grafico-rio-msg");
+
+      if (msg) {
+        msg.style.display = "none";
+        msg.textContent = "";
+      }
 
       if (!pontos || pontos.length === 0) {
         if (chartRioVazao) {
@@ -320,10 +325,6 @@
           chartRioVazao = null;
         }
         if (resumo) resumo.textContent = "Sem série diária";
-        if (msg) {
-          msg.style.display = "block";
-          msg.textContent = "Aguardando dados/rio_corumbatai_diario.csv";
-        }
         return;
       }
 
@@ -335,14 +336,6 @@
 
       if (resumo) {
         resumo.textContent = `Atual: ${fmtNum(ult, 1)} m³/s • Mín: ${fmtNum(min, 1)} • Máx: ${fmtNum(max, 1)}`;
-      }
-      if (msg) {
-        if (!origemCSV) {
-          msg.style.display = "block";
-          msg.textContent = "Exibindo referência anterior/atual do JSON (crie dados/rio_corumbatai_diario.csv para série diária).";
-        } else {
-          msg.style.display = "none";
-        }
       }
 
       if (chartRioVazao) chartRioVazao.destroy();
@@ -433,7 +426,7 @@
           .map(l => l.split(","))
           .filter(c => c.length >= 3 && !Number.isNaN(Number(c[2])))
           .map(c => ({ label: `${c[0].slice(8, 10)}/${c[0].slice(5, 7)}`, vazao: Number(c[2]) }));
-        renderGraficoRio(pontos, true);
+        renderGraficoRio(pontos);
       } catch (e) {
         const fallback = [];
         if (d && d.anterior && d.anterior.vazao != null) {
@@ -442,7 +435,7 @@
         if (d && d.atual && d.atual.vazao != null) {
           fallback.push({ label: String(d.atual.data || "Atual"), vazao: Number(d.atual.vazao) });
         }
-        renderGraficoRio(fallback, false);
+        renderGraficoRio(fallback);
       }
     }
 

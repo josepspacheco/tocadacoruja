@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="assets/topnav.css?v=2" />
   <link rel="stylesheet" href="assets/style.css?v=2" />
   <link rel="stylesheet" href="assets/owl-theme.css?v=3" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body id="home">
   <nav class="topnav">
@@ -108,6 +109,22 @@
           <div class="card-sub">Rajada: <span id="local-rajada">-- km/h</span> &bull; <span id="local-vento-status">Standby</span></div>
         </div>
       </div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(148,163,184,0.16);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted);">
+            Temperatura Diária (<span id="grafico-temp-dia">--</span>)
+          </div>
+          <div id="grafico-temp-resumo" style="font-size:12px; color:var(--text-muted);">
+            Mín: -- °C &bull; Méd: -- °C &bull; Máx: -- °C
+          </div>
+        </div>
+        <div style="position:relative; height:190px; width:100%;">
+          <canvas id="grafico-temp-diaria"></canvas>
+        </div>
+        <div id="grafico-temp-msg" style="display:none; font-size:12px; color:var(--text-muted); margin-top:8px;"></div>
+      </div>
+
       <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted);">
         <span>Tendência barométrica — 1h: <strong id="local-dp1">--</strong> hPa &bull; 3h: <strong id="local-dp3">--</strong> hPa</span>
         <span>Fonte: Estação de Monitoramento Toca da Coruja</span>
@@ -166,6 +183,8 @@
     const URL_METEO = "https://api.open-meteo.com/v1/forecast?latitude=-22.4114&longitude=-47.5614&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=America%2FSao_Paulo";
     const URL_AQI = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-22.4114&longitude=-47.5614&current=european_aqi,pm10,pm2_5&timezone=America%2FSao_Paulo";
 
+    let chartTempDiaria = null;
+
     const MESES_PT = {
       1: "Jan", 2: "Fev", 3: "Mar", 4: "Abr", 5: "Mai", 6: "Jun",
       7: "Jul", 8: "Ago", 9: "Set", 10: "Out", 11: "Nov", 12: "Dez"
@@ -179,6 +198,19 @@
     function fmtNum(val, dec = 1) {
       if (val == null || Number.isNaN(Number(val))) return "--";
       return Number(val).toFixed(dec).replace(".", ",");
+    }
+
+    function dataHojeISO() {
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const ano = partes.find(p => p.type === "year").value;
+      const mes = partes.find(p => p.type === "month").value;
+      const dia = partes.find(p => p.type === "day").value;
+      return `${ano}-${mes}-${dia}`;
     }
 
     function traduzirClima(code) {
@@ -359,6 +391,96 @@
       }
     }
 
+    async function carregarGraficoTempDiaria() {
+      const diaISO = dataHojeISO();
+      const [ano, mes, dia] = diaISO.split("-");
+      const elDia = document.getElementById("grafico-temp-dia");
+      const elResumo = document.getElementById("grafico-temp-resumo");
+      const elMsg = document.getElementById("grafico-temp-msg");
+      const canvas = document.getElementById("grafico-temp-diaria");
+
+      if (elDia) elDia.textContent = `${dia}/${mes}/${ano}`;
+
+      try {
+        const res = await fetch(`dados/historico/${diaISO}.csv?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Sem CSV");
+        const txt = await res.text();
+        const linhas = txt.trim().split(/\r?\n/).slice(1);
+        const pontos = linhas
+          .map(l => l.split(","))
+          .filter(c => c.length >= 2 && c[1] !== "" && !Number.isNaN(Number(c[1])));
+
+        if (pontos.length === 0) throw new Error("CSV vazio");
+
+        const labels = pontos.map(c => (c[0].includes("T") ? c[0].split("T")[1].slice(0, 5) : c[0].slice(0, 5)));
+        const temps = pontos.map(c => Number(c[1]));
+
+        const min = Math.min(...temps);
+        const max = Math.max(...temps);
+        const med = temps.reduce((a, b) => a + b, 0) / temps.length;
+        if (elResumo) {
+          elResumo.textContent = `Mín: ${fmtNum(min, 1)} °C • Méd: ${fmtNum(med, 1)} °C • Máx: ${fmtNum(max, 1)} °C`;
+        }
+        if (elMsg) elMsg.style.display = "none";
+
+        if (chartTempDiaria) chartTempDiaria.destroy();
+        chartTempDiaria = new Chart(canvas, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{
+              label: "Temperatura (°C)",
+              data: temps,
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56, 189, 248, 0.14)",
+              borderWidth: 2,
+              fill: true,
+              tension: 0.3,
+              pointRadius: pontos.length > 48 ? 0 : 2,
+              pointHoverRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${fmtNum(ctx.parsed.y, 1)} °C`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: "rgba(148, 163, 184, 0.08)" },
+                ticks: { color: "#94a3b8", maxTicksLimit: 8, font: { size: 11 } }
+              },
+              y: {
+                grid: { color: "rgba(148, 163, 184, 0.08)" },
+                ticks: {
+                  color: "#94a3b8",
+                  font: { size: 11 },
+                  callback: v => `${fmtNum(v, 0)}°`
+                }
+              }
+            }
+          }
+        });
+      } catch (e) {
+        if (chartTempDiaria) {
+          chartTempDiaria.destroy();
+          chartTempDiaria = null;
+        }
+        if (elResumo) elResumo.textContent = "Mín: -- °C • Méd: -- °C • Máx: -- °C";
+        if (elMsg) {
+          elMsg.style.display = "block";
+          elMsg.textContent = `Aguardando histórico diário em dados/historico/${diaISO}.csv`;
+        }
+      }
+    }
+
     async function carregarEstacaoLocal() {
       const statusEl = document.getElementById("estacao-status");
       const alertaEl = document.getElementById("estacao-alerta");
@@ -425,11 +547,13 @@
     carregarAlertas();
     carregarSaudeSazonal();
     carregarEstacaoLocal();
+    carregarGraficoTempDiaria();
     setInterval(carregarClima, 300000);
     setInterval(carregarAQI, 600000);
     setInterval(carregarRio, 300000);
     setInterval(carregarAlertas, 300000);
     setInterval(carregarEstacaoLocal, 300000);
+    setInterval(carregarGraficoTempDiaria, 300000);
   </script>
 </body>
 </html>

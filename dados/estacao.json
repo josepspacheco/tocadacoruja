@@ -1,12 +1,12 @@
 {
   "estacao": "toca-da-coruja-laje",
   "local": "Rio Claro - SP",
-  "timestamp": "2026-12-28T03:05:13-03:00",
+  "timestamp": "2026-12-28T03:15:13-03:00",
   "ok": true,
   "rtc_ok": false,
   "anemometro_ok": false,
   "temperatura_c": 24.4,
-  "umidade_pct": 72.5,
+  "umidade_pct": 72.7,
   "pressao_local_hpa": 942.8,
   "pressao_nivel_mar_hpa": 1010.4,
   "ponto_orvalho_c": 19.2,
@@ -14,8 +14,8 @@
   "vento_velocidade_kmh": null,
   "vento_rajada_kmh": null,
   "vento_freq_hz": null,
-  "tendencia_1h_hpa": -0.15,
-  "tendencia_3h_hpa": -0.78,
+  "tendencia_1h_hpa": -0.18,
+  "tendencia_3h_hpa": -0.5,
   "alerta_nivel": "NORMAL",
   "alerta_descricao": "Telemetria local ativa"
 }

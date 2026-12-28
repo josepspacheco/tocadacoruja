@@ -1,4 +1,10 @@
 {
-  "atualizado_em": "28/12/2026 15:00",
-  "alertas": []
+  "atualizado_em": "28/12/2026 15:15",
+  "alertas": [
+    {
+      "titulo": "Qualidade do Ar — MODERADA",
+      "descricao": "ÍNDICE ATUAL: 105",
+      "validade": ""
+    }
+  ]
 }

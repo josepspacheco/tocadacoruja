@@ -612,11 +612,13 @@
         if (!res.ok) throw new Error("Sem JSON");
         const d = await res.json();
 
-        statusEl.textContent = `Atualizado em: ${d.timestamp || "--"}`;
+        const refTime = d.timestamp || d._received_at;
+        const usandoFallback = !d.timestamp && Boolean(d._received_at);
+        statusEl.textContent = `Atualizado em: ${refTime || "--"}${usandoFallback ? " (recepção)" : ""}`;
 
         let ativo = Boolean(d.ok);
-        if (ativo && d.timestamp) {
-          const dt = new Date(d.timestamp);
+        if (ativo && refTime) {
+          const dt = new Date(refTime);
           const idadeMin = (Date.now() - dt.getTime()) / 60000;
           if (Number.isNaN(idadeMin) || idadeMin > 15) {
             ativo = false;

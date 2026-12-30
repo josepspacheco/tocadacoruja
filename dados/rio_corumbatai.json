@@ -1,10 +1,10 @@
 {
   "anterior": {
-    "data": "28/12",
-    "vazao": 6.5
-  },
-  "atual": {
     "data": "29/12",
     "vazao": 5.6
+  },
+  "atual": {
+    "data": "30/12",
+    "vazao": 5.5
   }
 }

@@ -1,7 +1,7 @@
 {
   "estacao": "toca-da-coruja-laje",
   "local": "Rio Claro - SP",
-  "timestamp": "2026-12-31T12:30:34-03:00",
+  "timestamp": "2026-12-31T12:35:34-03:00",
   "ok": true,
   "rtc_ok": false,
   "anemometro_ok": false,
@@ -14,7 +14,7 @@
   "vento_velocidade_kmh": null,
   "vento_rajada_kmh": null,
   "vento_freq_hz": null,
-  "tendencia_1h_hpa": -0.69,
+  "tendencia_1h_hpa": -0.53,
   "tendencia_3h_hpa": -1.06,
   "alerta_nivel": "NORMAL",
   "alerta_descricao": "Telemetria local ativa"

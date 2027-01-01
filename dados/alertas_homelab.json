@@ -1,4 +1,10 @@
 {
-  "atualizado_em": "01/01/2027 15:15",
-  "alertas": []
+  "atualizado_em": "01/01/2027 15:30",
+  "alertas": [
+    {
+      "titulo": "VENTO FORTE — Severidade BAIXA",
+      "descricao": "RAJADAS DE ATÉ 42 KM/H EM RIO CLARO (~18:00) ()",
+      "validade": "Próximas 6h"
+    }
+  ]
 }
